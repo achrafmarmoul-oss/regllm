@@ -475,6 +475,21 @@ def _check_out_dir(path: Path) -> None:
 
 
 def _cmd_build(args: argparse.Namespace) -> int:
+    if args.records_from is not None:
+        ignored = []
+        if args.llm_model is not None:
+            ignored.append("--llm-model")
+        if args.llm_max_failures is not None:
+            ignored.append("--llm-max-failures")
+        if args.closed_book:
+            ignored.append("--closed-book")
+        if ignored:
+            opts = ", ".join(ignored)
+            raise RegllmError(
+                f"{opts} cannot be used with --records-from because imported records skip generation"
+            )
+    if args.llm_max_failures is not None and args.llm_model is None:
+        raise RegllmError("--llm-max-failures requires --llm-model")
     if args.eval_fraction is not None and not 0 <= args.eval_fraction < 1:
         raise ValueError(
             f"--eval-fraction must be at least 0 and less than 1, got {args.eval_fraction}"
