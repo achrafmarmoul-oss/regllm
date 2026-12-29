@@ -27,6 +27,7 @@ All notable changes to this project are recorded here.
 
 ### Fixed
 
+- `regllm build --records-from` rejects `--llm-model`, `--llm-max-failures` and `--closed-book` instead of silently ignoring them (#310).
 - A repeated --articles option keeps every value instead of only the last one (#302).
 - Build identifies a source file and asks for its containing directory (#301).
 
