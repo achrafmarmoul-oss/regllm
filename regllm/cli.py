@@ -486,7 +486,8 @@ def _cmd_build(args: argparse.Namespace) -> int:
         if ignored:
             opts = ", ".join(ignored)
             raise RegllmError(
-                f"{opts} cannot be used with --records-from because imported records skip generation"
+                f"{opts} cannot be used with --records-from "
+                "because imported records skip generation"
             )
     if args.llm_max_failures is not None and args.llm_model is None:
         raise RegllmError("--llm-max-failures requires --llm-model")
