@@ -19,17 +19,19 @@ def test_build_records_from_rejects_llm_model_and_closed_book(
     records.write_text("", encoding="utf-8")
     out = tmp_path / "out"
 
-    rc = main([
-        "build",
-        str(corpus),
-        "--records-from",
-        str(records),
-        "--llm-model",
-        "no-such-model",
-        "--closed-book",
-        "-o",
-        str(out),
-    ])
+    rc = main(
+        [
+            "build",
+            str(corpus),
+            "--records-from",
+            str(records),
+            "--llm-model",
+            "no-such-model",
+            "--closed-book",
+            "-o",
+            str(out),
+        ]
+    )
     assert rc != 0
     err = capsys.readouterr().err
     assert "--llm-model" in err
@@ -46,16 +48,18 @@ def test_build_records_from_rejects_llm_max_failures(
     records.write_text("", encoding="utf-8")
     out = tmp_path / "out"
 
-    rc = main([
-        "build",
-        str(corpus),
-        "--records-from",
-        str(records),
-        "--llm-max-failures",
-        "2",
-        "-o",
-        str(out),
-    ])
+    rc = main(
+        [
+            "build",
+            str(corpus),
+            "--records-from",
+            str(records),
+            "--llm-max-failures",
+            "2",
+            "-o",
+            str(out),
+        ]
+    )
     assert rc != 0
     err = capsys.readouterr().err
     assert "--llm-max-failures" in err
